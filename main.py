@@ -8,6 +8,7 @@ from forms.user import RegisterForm, LoginForm
 from data.news import News
 from data.users import User
 from data import db_session
+from waitress import serve
 
 app = Flask(__name__)
 login_manager = LoginManager()
@@ -18,7 +19,7 @@ app.config['SECRET_KEY'] = 'yandexlyceum_secret_key'
 @login_manager.user_loader
 def load_user(user_id):
     db_sess = db_session.create_session()
-    return db_sess.get(User,user_id)
+    return db_sess.get(User, user_id)
 
 
 @app.route('/logout')
@@ -31,7 +32,8 @@ def logout():
 def main():
     db_session.global_init("db/blogs.db")
     port = int(os.environ.get("PORT", 8000))
-    app.run(host='0.0.0.0', port=port)
+    # app.run(host='0.0.0.0', port=port)
+    serve(app, host='0.0.0.0', port=port)
 
 
 @app.route('/news', methods=['GET', 'POST'])

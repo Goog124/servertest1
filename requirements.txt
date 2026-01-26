@@ -3,3 +3,4 @@ Flask-Login
 requests
 Flask-wtf
 sqlalchemy
+waitress
