@@ -32,8 +32,8 @@ def logout():
 def main():
     db_session.global_init("db/blogs.db")
     port = int(os.environ.get("PORT", 8000))
-    # app.run(host='0.0.0.0', port=port)
-    serve(app, host='0.0.0.0', port=port)
+    app.run(host='0.0.0.0', port=port)
+    # serve(app, host='0.0.0.0', port=port)
 
 
 @app.route('/news', methods=['GET', 'POST'])
